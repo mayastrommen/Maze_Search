@@ -1,14 +1,6 @@
 from maze import Maze
 from bfs import bfs
 
-def display_solution(self, path):
-    if path is None:
-        print("No solution found.")
-        return
-    for row, col in path:
-        if self.grid[row][col] not in ['S', 'E']:
-            self.grid[row][col] = '+'
-    self.display()
 def main():
     maze = Maze()
     start = (0,0)
