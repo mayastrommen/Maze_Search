@@ -1,14 +1,34 @@
 from maze import Maze
-from bfs import bfs
+from search import bfs
 
 def main():
     maze = Maze()
     start = (0,0)
     end = (4, 4)
-    print("Starting Maze:")
+    print("Maze Solver!\n")
+    print("Starting Maze:\n")
     maze.display()
-    path = bfs(maze.grid, start, end)
-    maze.display_solution(path)
-
+    print("Choose a search algorithm:\n")
+    print("1. Breadth-first search (BFS)\n")
+    print("1. Depth-first search (DFS)\n")
+    choice = input("Enter your choice (1 or 2):\n")
+    if choice == "1":
+        algo = "BFS"
+        path, explored = bfs(maze.grid, start, end)
+    elif choice == "2":
+        algo = "DFS"
+        path, explored = dfs(maze.grid, start, end)
+    else:
+        print("Invalid choice!\n")
+        return
+    print("\nAlgorithm:", algo)
+    if path:
+        maze.display_solution(path)
+        print("\nResults:")
+        print("\nMoves:", len(path) -1)
+        print("\nCells explored:", explored)
+    else:
+        print("\nNo path to exit was found.")
+        print("Cells explored:", explored)
 if __name__ == "__main__":
     main()

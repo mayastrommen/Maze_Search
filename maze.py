@@ -12,12 +12,13 @@ class Maze:
         if path is None:
             print("No solution found.")
             return
-        else:
-            print("Solved Maze:")
+        solved_maze = [row.copy() for row in self.grid]
         for row, col in path:
-            if self.grid[row][col] not in ['S', 'E']:
-                self.grid[row][col] = '+'
-        self.display()
+            if solved_maze[row][col] not in ['S', 'E']:
+                solved_maze[row][col] = '+'
+        print("\nSolved Maze:")
+        for row in solved_maze:
+            print(" ".join(str(cell) for cell in row))
 
     def display(self):
         for row in self.grid:
