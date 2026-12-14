@@ -1,6 +1,14 @@
 from maze import Maze
 from bfs import bfs
 
+def display_solution(self, path):
+    if path is None:
+        print("No solution found.")
+        return
+    for row, col in path:
+        if self.grid[row][col] not in ['S', 'E']:
+            self.grid[row][col] = '+'
+    self.display()
 def main():
     maze = Maze()
     start = (0,0)
@@ -8,12 +16,7 @@ def main():
     print("Starting Maze:")
     maze.display()
     path = bfs(maze.grid, start, end)
-    if path:
-        print("\nPath found:")
-        print(path)
-        print("Number of moves:", len(path) - 1)
-    else:
-        print("\nNo path found.")
+    maze.display_solution(path)
 
 if __name__ == "__main__":
     main()
