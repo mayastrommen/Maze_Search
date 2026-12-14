@@ -1,5 +1,6 @@
 from maze import Maze
 from search import bfs
+from search import dfs
 
 def main():
     maze = Maze()
