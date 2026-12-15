@@ -63,10 +63,7 @@ Cells explored: 9
 
 ## How it works
 
-**Greedy Algorithm:** Algorithm that creates a solution by choosing best option step-by-step
-without revisiting choices, or looking ahead.
-
-**Implementation:** Uses Greedy Algorithm to choose the sequential cells in a maze to explore. Depending
+**Implementation:** Uses Graph Traversal Algorithm to choose the sequential cells in a maze to explore. Depending
 on algorithm, uses different strategy for this task.
 
 **BFS vs. DFS:** The BFS algorithm explored neighboring cells first, and uses a queue to achieve this.
