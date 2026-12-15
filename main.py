@@ -11,7 +11,7 @@ def main():
     maze.display()
     print("Choose a search algorithm:\n")
     print("1. Breadth-first search (BFS)\n")
-    print("1. Depth-first search (DFS)\n")
+    print("2. Depth-first search (DFS)\n")
     choice = input("Enter your choice (1 or 2):\n")
     if choice == "1":
         algo = "BFS"
